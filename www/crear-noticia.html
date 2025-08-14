@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Publicación - UTTN</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/crear-noticia.css">
+</head>
+<body>
+
+  <!-- Cabecera con el título -->
+  <header class="header">
+    <h1>Crear publicación</h1>
+  </header>
+
+  <!-- Sección de imagen principal de la publicación -->
+  <section class="image-upload">
+    <label for="img-upload" class="image-preview">
+      <img src="images/placeholder.jpg" id="main-image" alt="Imagen principal" class="banner-img">
+    </label>
+    <input type="file" id="img-upload" class="file-input" accept="image/*" multiple />
+  </section>
+
+  <!-- Sección para mostrar fotos secundarias -->
+  <section class="additional-images">
+    <div id="secondary-images-container" class="secondary-images-container">
+      <!-- Aquí se mostrarán las fotos secundarias -->
+    </div>
+  </section>
+
+  <!-- Formulario para crear la noticia -->
+  <section class="form-section">
+    <form id="crear-noticia-form">
+      <div class="input-field">
+        <input type="text" id="titulo" class="input-text" placeholder="Agregar título" required>
+      </div>
+
+      <!-- Categoría -->
+      <div class="input-field">
+        <label for="categoria" class="input-label">Categoría</label>
+        <select id="categoria" class="input-select" required>
+          <option value="" disabled selected>Selecciona la categoría</option>
+          <option value="mecatronica">Mecatrónica</option>
+          <option value="ti">Tecnologías de la Información e Innovación Digital</option>
+          <option value="logistica">Logística</option>
+          <option value="logistica internacional">Logística internacional</option>
+          <option value="energia">Energía y Desarrollo Sostenible</option>
+          <option value="aeronautica">Aeronáutica en Manufactura</option>
+          <option value="mantenimiento">Mantenimiento Industrial</option>
+          <option value="industrial">Ingeniería Industrial</option>
+          <option value="administracion">Administración</option>
+          <option value="cultura">Cultura y Deporte</option>
+          <option value="prensa">Prensa</option>
+          <option value="rectoria">Rectoría</option>
+        </select>
+      </div>
+
+      <!-- Etiqueta -->
+      <div class="input-field">
+        <label for="etiqueta" class="input-label">Etiqueta</label>
+        <select id="etiqueta" class="input-select" required>
+          <option value="" disabled selected>Selecciona una etiqueta</option>
+          <option value="deportes">Deportes</option>
+          <option value="academia">Academia</option>
+          <option value="becas">Becas</option>
+          <option value="concursos">Concursos</option>
+          <option value="noticias">Noticias Generales</option>
+        </select>
+      </div>
+
+      <div class="input-field">
+        <label for="img-upload" class="file-button">Agregar fotos</label>
+        <span class="file-status">Sin archivos seleccionados</span>
+      </div>
+
+      <div class="input-field">
+        <textarea class="input-textarea" id="texto" placeholder="Agregar texto" rows="5" required></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn">Publicar</button>
+    </form>
+  </section>
+
+  <!-- Barra de iconos -->
+
+  <script>
+    // Mostrar la imagen principal al seleccionar un archivo
+    document.getElementById('img-upload').addEventListener('change', function() {
+      const files = this.files;
+      if (files.length > 0) {
+        const mainImageFile = files[0]; // Primera imagen será la principal
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+          // Mostrar la primera imagen como imagen principal
+          document.getElementById('main-image').src = e.target.result;
+        };
+        reader.readAsDataURL(mainImageFile); // Solo mostrar la primera imagen como principal
+
+        // Mostrar las fotos secundarias
+        const container = document.getElementById('secondary-images-container');
+        container.innerHTML = ''; // Limpiar las imágenes secundarias existentes
+
+        // Iterar a partir de la segunda imagen para mostrarlas como secundarias
+        Array.from(files).slice(1).forEach(file => {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.classList.add('secondary-image');
+            container.appendChild(img);
+          };
+          reader.readAsDataURL(file); // Mostrar las imágenes secundarias
+        });
+      }
+    });
+
+    // Función para manejar el envío del formulario
+    document.getElementById('crear-noticia-form').addEventListener('submit', function(event) {
+      event.preventDefault();  // Evitar que el formulario se envíe de forma convencional
+
+      // Obtener los valores seleccionados
+      const categoria = document.getElementById('categoria').value;
+      const etiqueta = document.getElementById('etiqueta').value;
+      const titulo = document.getElementById('titulo').value;
+      const texto = document.getElementById('texto').value;
+
+      // Aquí puedes guardar la noticia, por ejemplo, en una base de datos (simulado en este caso)
+      console.log("Noticia publicada:", {
+        titulo,
+        categoria,
+        etiqueta,
+        texto
+      });
+
+      // Redirigir al usuario a la página de la categoría seleccionada
+      window.location.href = `${categoria}.html`;  // Redirigir a la página de la categoría seleccionada
+    });
+  </script>
+
+</body>
+</html>

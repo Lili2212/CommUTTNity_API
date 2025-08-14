@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de Trabajos - UTTN</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/perfil-trabajo.css">
+</head>
+<body>
+  <!-- Cabecera con el título -->
+  <header class="perfil-header">
+    <div class="reportero-info">
+      <img id="fotoPerfil" src="images/placeholder.jpg" alt="Reportero" class="perfil-img">
+      <div>
+        <h2 id="nombrePerfil">Nombre del Reportero</h2>
+        <p id="infoPerfil">Reportero desde 2020</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main>
+    <!-- Destacado -->
+    <section class="destacado">
+      <h3>Destacado</h3>
+      <img id="imgDestacada" src="images/placeholder.jpg" alt="Destacado" class="destacado-img">
+    </section>
+
+    <!-- Notas recientes -->
+    <section class="notas-recientes">
+      <h3>NOTAS RECIENTES</h3>
+      <div id="listaNoticias"></div>
+    </section>
+  </main>
+
+  <!-- Barra de iconos -->
+  <footer>
+    <div class="footer-icons">
+      <a href="index.html" class="icon"><i class="fas fa-home"></i></a>
+      <a href="tag.html" class="icon"><i class="fas fa-graduation-cap"></i></a>
+      <a href="crear-noticia.html" class="icon"><i class="fas fa-plus-circle"></i></a>
+      <a href="perfil-usuario.html" class="icon"><i class="fas fa-cogs"></i></a>
+      <a href="perfil-trabajo.html" class="icon active"><i class="fas fa-user"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Cargar datos de perfil desde LocalStorage
+    document.addEventListener("DOMContentLoaded", function () {
+      const nombre = localStorage.getItem("nombrePerfil") || "Jane Doe";
+      const foto = localStorage.getItem("fotoPerfil") || "images/placeholder.jpg";
+      const fechaRegistro = localStorage.getItem("fechaRegistro") || "2020";
+
+      document.getElementById("nombrePerfil").textContent = nombre;
+      document.getElementById("fotoPerfil").src = foto;
+      document.getElementById("infoPerfil").textContent = `Reportero desde ${fechaRegistro}`;
+
+      // Cargar noticias
+      const noticias = JSON.parse(localStorage.getItem("noticiasReportero")) || [];
+      const contenedorNoticias = document.getElementById("listaNoticias");
+
+      if (noticias.length === 0) {
+        contenedorNoticias.innerHTML = "<p>No hay noticias publicadas aún.</p>";
+      } else {
+        contenedorNoticias.innerHTML = "";
+        noticias.forEach((noticia, index) => {
+          const noticiaHTML = `
+            <div class="noticia">
+              <img src="${noticia.imagen}" alt="Noticia ${index + 1}" class="noticia-img">
+              <div class="noticia-info">
+                <p><strong>${noticia.fecha}</strong></p>
+                <p>${noticia.titulo}</p>
+                <div class="botones-accion">
+                  <button class="edit-btn" onclick="editarNoticia(${index})"><i class="fas fa-pen"></i> Editar</button>
+                  <button class="delete-btn" onclick="eliminarNoticia(${index})"><i class="fas fa-trash-alt"></i> Eliminar</button>
+                  <button class="destacar-btn" onclick="destacarNoticia(${index})"><i class="fas fa-star"></i> Destacar</button>
+                </div>
+              </div>
+            </div>
+          `;
+          contenedorNoticias.innerHTML += noticiaHTML;
+        });
+      }
+
+      // Cargar noticia destacada
+      const destacada = JSON.parse(localStorage.getItem("noticiaDestacada"));
+      if (destacada) {
+        document.getElementById("imgDestacada").src = destacada.imagen;
+      }
+    });
+
+    // Funciones para noticias
+    function eliminarNoticia(index) {
+      if (confirm("¿Estás seguro de que quieres eliminar esta noticia?")) {
+        let noticias = JSON.parse(localStorage.getItem("noticiasReportero")) || [];
+        noticias.splice(index, 1);
+        localStorage.setItem("noticiasReportero", JSON.stringify(noticias));
+        location.reload();
+      }
+    }
+
+    function destacarNoticia(index) {
+      let noticias = JSON.parse(localStorage.getItem("noticiasReportero")) || [];
+      localStorage.setItem("noticiaDestacada", JSON.stringify(noticias[index]));
+      alert("¡Noticia destacada correctamente!");
+      location.reload();
+    }
+
+    function editarNoticia(index) {
+      alert("Función de edición aún no implementada.");
+    }
+  </script>
+</body>
+</html>

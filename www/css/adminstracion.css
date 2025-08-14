@@ -1,0 +1,155 @@
+/* Estilos generales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background: linear-gradient(135deg, #2d8a5a 0%, #1a6b40 100%);
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%), 
+              linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%);
+  background-size: 20px 20px;
+  opacity: 0.3;
+}
+
+header p {
+  font-size: 1rem;
+}
+
+section.info {
+  padding: 20px;
+  background-color: white;
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+section.info h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+section.info p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+section.info .tag-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+/* Estilos del footer */
+footer {
+  background: linear-gradient(135deg, #343a40 0%, #23272b 100%);
+  padding: 0;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 15px 0;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.footer-icons .icon {
+  color: white;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.footer-icons .icon:hover {
+  color: #ff9f00;
+  transform: scale(1.2);
+}
+
+/* Estilos del perfil de usuario */
+#perfil {
+  background-color: #006f3b;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
+#perfil img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+#perfil a {
+  text-decoration: none;
+  color: #ff9f00;
+}
+
+#perfil a:hover {
+  text-decoration: underline;
+}
+
+#perfil .info-user {
+  margin-top: 20px;
+}
+
+#perfil .info-user p {
+  font-size: 1rem;
+}
+
+/* Estilos generales del perfil */
+.info-user {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-user h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.info-user .btn {
+  background-color: #006f3b;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.info-user .btn:hover {
+  background-color: #ff9f00;
+}
+

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil de Usuario - UTTN</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/perfil-usuario.css">
+</head>
+<body>
+  <!-- Cabecera con el título -->
+  <header class="perfil-header">
+    <h1>Mi perfil</h1>
+  </header>
+
+  <!-- Contenedor principal -->
+  <div class="main-content">
+    <!-- Foto de perfil y opción para cambiarla -->
+    <section class="perfil-info">
+      <div class="perfil-img-container">
+        <img src="images/placeholder.jpg" id="perfil-img" alt="Foto de perfil" class="perfil-img">
+      </div>
+      <div>
+        <label for="img-upload" class="cambiar-foto">Cambiar foto de perfil</label>
+        <input type="file" id="img-upload" class="file-input" accept="image/*" style="display: none;">
+        <a href="inicio-admin.html" class="modo-admin">Modo Administrador</a>
+      </div>
+    </section>
+
+    <!-- Datos de usuario -->
+    <section class="datos-usuario">
+      <div class="form-group">
+        <input type="text" class="form-input" placeholder="Nombre" required>
+      </div>
+      <div class="form-group">
+        <input type="text" class="form-input" placeholder="Primer apellido" required>
+      </div>
+      <div class="form-group">
+        <input type="text" class="form-input" placeholder="Segundo apellido" required>
+      </div>
+      <div class="form-group">
+        <input type="email" class="form-input" placeholder="Correo" required>
+      </div>
+    </section>
+
+    <!-- Enlace a términos y condiciones -->
+    <section class="terminos">
+      <p><a href="terminos-condiciones.html">Términos y condiciones</a></p>
+    </section>
+
+    <!-- Botón para Cerrar Sesión -->
+    <section class="cerrar-sesion">
+      <button id="cerrarSesionBtn" class="btn-danger">Cerrar Sesión</button>
+    </section>
+  </div>
+
+  <!-- Barra de iconos -->
+  <footer>
+    <div class="footer-icons">
+      <a href="index.html" class="icon"><i class="fas fa-home"></i></a>
+      <a href="tag.html" class="icon"><i class="fas fa-graduation-cap"></i></a>
+      <a href="crear-noticia.html" class="icon"><i class="fas fa-plus-circle"></i></a>
+      <a href="perfil-usuario.html" class="icon"><i class="fas fa-cogs"></i></a>
+      <a href="perfil-trabajo.html" class="icon"><i class="fas fa-user"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Función para cambiar la foto de perfil
+    document.getElementById('img-upload').addEventListener('change', function() {
+      const file = this.files[0]; // Obtener el archivo seleccionado
+      if (file) {
+        const reader = new FileReader(); // Crear un objeto FileReader para leer el archivo
+        reader.onload = function(e) {
+          document.getElementById('perfil-img').src = e.target.result; // Cambiar la imagen de perfil
+        };
+        reader.readAsDataURL(file); // Leer el archivo como una URL
+      }
+    });
+
+    // Función para cerrar sesión
+    document.getElementById('cerrarSesionBtn').addEventListener('click', function() {
+      // Limpiar los datos de sesión (usando sessionStorage como ejemplo)
+      sessionStorage.clear(); // Esto eliminará todos los datos de sessionStorage
+      alert('Has cerrado sesión exitosamente.');
+      // Redirigir a la página de inicio o login
+      window.location.href = 'login.html'; // Cambiar a la URL de la página de login
+    });
+  </script>
+</body>
+</html>

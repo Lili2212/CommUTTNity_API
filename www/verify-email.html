@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificación de correo - UTTN</title>
+  <!-- Link a FontAwesome para los íconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/verify-email.css">
+</head>
+<body>
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="text-center">
+      <!-- Logo -->
+      <img src="images/logouttn.png" alt="Logo UTTN" class="logo img-fluid mb-4">
+
+      <!-- Título y descripción -->
+      <h2 class="mb-4">Ingresa tu correo</h2>
+      <p>Por favor, revisa tu correo e ingresa el código</p>
+
+      <!-- Formulario de verificación -->
+      <form>
+        <input type="email" class="form-input" placeholder="Correo" required>
+        <input type="text" class="form-input" placeholder="Verificación de código" required>
+
+        <!-- Botón de verificar -->
+        <button class="btn-verify" type="submit" onclick="window.location.href='index.html';">Verificar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Puedes agregar más funciones en caso de ser necesario
+  </script>
+</body>
+</html>

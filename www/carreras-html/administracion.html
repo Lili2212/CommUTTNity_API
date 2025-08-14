@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADMINISTRACION - UTTN</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/adminstracion.css"> <!-- Ruta actualizada --><!-- Conexión con el archivo CSS -->
+</head>
+<body>
+  <header>
+    <h1>Administración</h1>
+    <p>Bienvenido a la página de la carrera de Administración.</p>
+  </header>
+
+  <section class="info">
+    <h2>Licenciatura en Administración</h2>
+    <p>Desarrolla habilidades para gestionar recursos, procesos y equipos dentro de una organización, buscando maximizar la eficiencia, rentabilidad y productividad de las empresas.</p>
+    <img src="../images/administracion.jpg" alt="Imagen de Administración" class="tag-img">
+  </section>
+
+  <!-- Barra de iconos -->
+  <footer>
+    <div class="footer-icons">
+      <a href="../index.html" class="icon"><i class="fas fa-home"></i></a>
+      <a href="../tag.html" class="icon"><i class="fas fa-graduation-cap"></i></a>
+      <a href="../crear-noticia.html" class="icon"><i class="fas fa-plus-circle"></i></a>
+      <a href="../perfil-usuario.html" class="icon"><i class="fas fa-cogs"></i></a>
+      <a href="../perfil-trabajo.html" class="icon"><i class="fas fa-user"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Función para verificar el acceso del usuario
+    document.addEventListener('DOMContentLoaded', function() {
+      let modoUsuario = sessionStorage.getItem('modoUsuario');
+      console.log(modoUsuario); // Verifica el valor del rol del usuario
+
+      if (modoUsuario === 'visitante') {
+        // Ocultar botones que no deben ser visibles para los visitantes
+        document.getElementById("crear-publicacion").style.display = "none";
+        document.getElementById("ver-perfil").style.display = "none";
+        document.getElementById("perfil-trabajo").style.display = "none";
+      }
+    });
+  </script>
+
+  
+</body>
+</html>

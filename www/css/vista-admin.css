@@ -1,0 +1,100 @@
+body {
+  background-color: #f0f4f7;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Barra de navegación (Menú) */
+.navbar {
+  background-color: #00aa88;
+}
+
+.navbar .nav-link {
+  color: white !important;
+}
+
+.navbar .nav-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.navbar-brand {
+  font-weight: bold;
+}
+
+/* Contenedor principal */
+.container {
+  margin-top: 30px;
+}
+
+.card {
+  margin-bottom: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  background-color: #00aa88;
+  color: white;
+  font-weight: bold;
+}
+
+.card-body {
+  background-color: #ffffff;
+  padding: 20px;
+}
+
+.card-footer {
+  background-color: #f1f1f1;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Tabla de Usuarios */
+table {
+  width: 100%;
+}
+
+th, td {
+  text-align: center;
+  padding: 10px;
+}
+
+th {
+  background-color: #f1f5f4;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.btn {
+  margin: 5px;
+  padding: 5px 15px;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  border-color: #ffc107;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+/* Pie de página */
+.footer {
+  background-color: #00aa88;
+  color: white;
+  padding: 10px 0;
+}
+
+.footer p {
+  margin: 0;
+}

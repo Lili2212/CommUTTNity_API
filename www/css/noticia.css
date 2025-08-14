@@ -1,0 +1,145 @@
+/* Estilos generales */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Cabecera con el título */
+.noticia-header {
+  background-color: #007bff;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noticia-header a {
+  font-size: 1.5em;
+  color: white;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.noticia-header .back-btn {
+  font-size: 1.5em;
+  color: white;
+}
+
+/* Título de la noticia */
+.noticia-title h1 {
+  font-size: 2.2em;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Banner de la noticia */
+.noticia-banner {
+  text-align: center;
+}
+
+.banner-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin-top: 20px;
+}
+
+/* Información del reportero */
+.reportero-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.reportero-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.reportero-details p {
+  font-size: 1.1em;
+}
+
+/* Botones para compartir */
+.social-share {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.share-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 6px 12px;
+  margin: 5px;
+  border-radius: 5px;
+  font-size: 0.9em; /* Reducido */
+  border: none;
+  cursor: pointer;
+}
+
+.share-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Tags asociados a la noticia */
+.tags {
+  text-align: center;
+  margin: 10px 0;
+}
+
+.tag {
+  background-color: #28a745;
+  color: white;
+  padding: 3px 10px;
+  margin: 5px;
+  font-size: 0.8em; /* Reducido */
+  border-radius: 20px;
+}
+
+/* Fecha de la noticia */
+.noticia-fecha {
+  text-align: center;
+  font-size: 1.2em;
+  margin: 20px 0;
+}
+
+/* Contenido de la noticia */
+.contenido-noticia {
+  padding: 0 20px;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.contenido-noticia p {
+  margin-bottom: 15px;
+}
+
+/* Barra de iconos */
+footer {
+  background-color: #343a40;
+  padding: 20px;
+  text-align: center;
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.icon {
+  font-size: 2.5em;
+  color: white;
+  text-decoration: none;
+}
+
+.icon:hover {
+  color: #007bff;
+}

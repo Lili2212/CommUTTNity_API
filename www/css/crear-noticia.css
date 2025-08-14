@@ -1,0 +1,372 @@
+/* Estilos generales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera con el título */
+header {
+  background: linear-gradient(135deg, #2d8a5a 0%, #1a6b40 100%);
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%), 
+              linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%);
+  background-size: 20px 20px;
+  opacity: 0.3;
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Sección de imagen principal */
+.image-upload {
+  padding: 20px 15px;
+  background-color: white;
+  margin: 0;
+}
+
+.image-preview {
+  width: 100%;
+  height: 200px;
+  background-color: #e9ecef;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: 2px dashed #006f3b;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-preview:hover {
+  border-color: #ff9f00;
+  background-color: #f8f9fa;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.file-input {
+  display: none;
+}
+
+/* Imágenes secundarias */
+.additional-images {
+  padding: 0 15px 20px 15px;
+  background-color: white;
+}
+
+.secondary-images-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.secondary-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+}
+
+/* Formulario */
+.form-section {
+  flex: 1;
+  padding: 20px 15px;
+  background-color: white;
+  margin-top: 1px;
+}
+
+.input-field {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  color: #006f3b;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.input-text, 
+.input-textarea, 
+.input-select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #f8f9fa;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.input-text:focus, 
+.input-textarea:focus, 
+.input-select:focus {
+  outline: none;
+  border-color: #006f3b;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(0, 111, 59, 0.1);
+}
+
+.input-textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+.input-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006f3b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 45px;
+}
+
+/* Botón de archivo */
+.file-button {
+  display: inline-block;
+  background-color: #006f3b;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  border: none;
+  text-decoration: none;
+}
+
+.file-button:hover {
+  background-color: #ff9f00;
+  transform: translateY(-1px);
+}
+
+.file-status {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* Botón publicar */
+.submit-btn {
+  width: 100%;
+  background-color: #006f3b;
+  color: white;
+  padding: 18px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.submit-btn:hover {
+  background-color: #ff9f00;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 111, 59, 0.3);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Footer */
+footer {
+  background-color: #343a40;
+  padding: 0;
+  margin-top: auto;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 15px 0;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.icon {
+  font-size: 1.8rem;
+  color: #adb5bd;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.icon.active {
+  color: #006f3b;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Placeholders personalizados */
+.input-text::placeholder,
+.input-textarea::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+/* Estados de validación */
+.input-text:invalid,
+.input-textarea:invalid,
+.input-select:invalid {
+  border-color: #dc3545;
+}
+
+.input-text:valid,
+.input-textarea:valid,
+.input-select:valid {
+  border-color: #28a745;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .header {
+    padding: 15px 10px;
+  }
+  
+  .header h1 {
+    font-size: 1.4rem;
+  }
+  
+  .image-upload,
+  .additional-images,
+  .form-section {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  
+  .image-preview {
+    height: 180px;
+  }
+  
+  .input-text,
+  .input-textarea,
+  .input-select {
+    padding: 12px;
+  }
+  
+  .submit-btn {
+    padding: 15px;
+    font-size: 1.1rem;
+  }
+  
+  .secondary-image {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (min-width: 768px) {
+  .form-section {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .image-upload,
+  .additional-images {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Animaciones sutiles */
+.input-field {
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estados de carga */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #006f3b;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
