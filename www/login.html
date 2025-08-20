@@ -36,19 +36,21 @@
     const form = document.getElementById('loginForm');
 
     // Agregar evento de submit
-    form.addEventListener('submit', function(event) {
-      event.preventDefault();  // Evitar que el formulario se envíe
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
 
-      // Simulamos el proceso de autenticación y definimos el modo
-      // Aquí podrías verificar el usuario y la contraseña contra una base de datos.
-      const modo = "reportero"; // O "visitante", dependiendo del tipo de usuario
+  // Simulamos el proceso de autenticación
+  const modo = "reportero";
 
-      // Guardar el modo en sessionStorage
-      sessionStorage.setItem('modoUsuario', modo);
+  // Guardar el modo en sessionStorage
+  sessionStorage.setItem('modoUsuario', modo);
+  
+  // Guardar que el usuario está autenticado
+  sessionStorage.setItem('isAuthenticated', 'true');
 
-      // Redirigir a la página principal de la aplicación
-      window.location.href = 'index.html';
-    });
+  // ✅ Redirigir a la página principal (home.html)
+  window.location.href = 'home.html';
+});
   </script>
 </body>
 </html>

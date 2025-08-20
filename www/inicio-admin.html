@@ -3,37 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Inicio de Sesión - Panel de Administrador</title>
+  <title>Inicio de Sesión - UTTN</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/inicio-admin.css">
 </head>
 <body>
 
-  <div class="container d-flex align-items-center justify-content-center min-vh-100">
-    <div class="login-box text-center">
-      <h2 class="mb-4">Iniciar sesión</h2>
+  <div class="login-container">
+    <div class="login-card">
+      <!-- Logo y título -->
+      <div class="logo-container text-center">
+        <div class="logo">
+<!-- <i class="fas fa-graduation-cap"></i> -->
+        <img src="images/logouttn.png" alt="UTTN Logo">
+        </div>
+        
+        <h1 class="login-title">Bienvenido</h1>
+        <p class="login-subtitle">Panel de Administración UTTN</p>
+      </div>
+
+      <!-- Alerta de error (oculta por defecto) -->
+      <div class="alert alert-danger d-none" id="errorAlert">
+        <i class="fas fa-exclamation-circle me-2"></i>
+        <span id="errorMessage">Usuario o contraseña incorrectos</span>
+      </div>
 
       <!-- Formulario de inicio de sesión -->
       <form id="loginForm">
-        <div class="mb-3">
-          <label for="username" class="form-label">Nombre de usuario</label>
-          <input type="text" class="form-control" id="username" name="username" required>
+        <div class="form-floating">
+          <input 
+            type="text" 
+            class="form-control" 
+            id="username" 
+            name="username" 
+            placeholder="Nombre de usuario"
+            required
+          >
+          <label for="username">
+            <i class="fas fa-user me-2"></i>Nombre de usuario
+          </label>
         </div>
         
-        <div class="mb-3">
-          <label for="password" class="form-label">Contraseña</label>
-          <input type="password" class="form-control" id="password" name="password" required>
+        <div class="form-floating">
+          <input 
+            type="password" 
+            class="form-control" 
+            id="password" 
+            name="password" 
+            placeholder="Contraseña"
+            required
+          >
+          <label for="password">
+            <i class="fas fa-lock me-2"></i>Contraseña
+          </label>
+          <i class="fas fa-eye input-icon" id="togglePassword"></i>
         </div>
 
-        <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
+        <button type="submit" class="btn btn-login btn-primary w-100 mb-3">
+          <span class="btn-text">
+            <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+          </span>
+          <span class="btn-loading d-none">
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Iniciando...
+          </span>
+        </button>
       </form>
 
-      <!-- Enlace para recuperar contraseña (si es necesario) -->
-      <div class="mt-3">
-        <a href="recuperar_contrasena.html">¿Olvidaste tu contraseña?</a>
+      <!-- Enlace para recuperar contraseña -->
+      <div class="text-center">
+        <a href="#" class="forgot-password" id="forgotPassword">
+          <i class="fas fa-key me-1"></i>¿Olvidaste tu contraseña?
+        </a>
       </div>
     </div>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="login-script.js"></script>
+</body>
+</html>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de sesión - UTTN</title>
+  <!-- Link a FontAwesome para los íconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="text-center">
+      <!-- Logo -->
+      <img src="images/logouttn.png" alt="Logo UTTN" class="logo img-fluid mb-4">
+
+      <!-- Título y descripción -->
+      <h2 class="mb-4">Inicio de sesión</h2>
+
+      <!-- Formulario de inicio de sesión -->
+      <form id="loginForm">
+        <input type="text" class="form-input" placeholder="Usuario" required>
+        <input type="password" class="form-input" placeholder="Contraseña" required>
+
+        <!-- Botón de ingreso -->
+        <button class="btn-login" type="submit">Ingresar</button>
+
+        <!-- Link para ir al registro -->
+        <p><a href="register.html">¿No tienes cuenta?, regístrate</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Obtener el formulario
+    const form = document.getElementById('loginForm');
+
+    // Agregar evento de submit
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  // Simulamos el proceso de autenticación
+  const modo = "reportero";
+
+  // Guardar el modo en sessionStorage
+  sessionStorage.setItem('modoUsuario', modo);
+  
+  // Guardar que el usuario está autenticado
+  sessionStorage.setItem('isAuthenticated', 'true');
+
+  // ✅ Redirigir a la página principal (home.html)
+  window.location.href = 'home.html';
+});
+  </script>
+</body>
+</html>

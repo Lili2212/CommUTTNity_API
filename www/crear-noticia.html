@@ -8,136 +8,419 @@
   <link rel="stylesheet" href="css/crear-noticia.css">
 </head>
 <body>
+  <div class="container">
+    <!-- Cabecera con el título -->
+    <header class="header">
+      <h1>Crear publicación</h1>
+    </header>
 
-  <!-- Cabecera con el título -->
-  <header class="header">
-    <h1>Crear publicación</h1>
-  </header>
+    <!-- Sección de imagen principal de la publicación -->
+    <section class="image-upload">
+      <label for="img-upload" class="image-preview">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23ccc' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21,15 16,10 5,21'/%3E%3C/svg%3E" id="main-image" alt="Imagen principal" class="banner-img">
+        <div class="placeholder-content" id="placeholder-content">
+          <i class="fas fa-camera"></i>
+          <span>Agregar imagen principal</span>
+        </div>
+      </label>
+      <input type="file" id="img-upload" class="file-input" accept="image/*" multiple />
+    </section>
 
-  <!-- Sección de imagen principal de la publicación -->
-  <section class="image-upload">
-    <label for="img-upload" class="image-preview">
-      <img src="images/placeholder.jpg" id="main-image" alt="Imagen principal" class="banner-img">
-    </label>
-    <input type="file" id="img-upload" class="file-input" accept="image/*" multiple />
-  </section>
-
-  <!-- Sección para mostrar fotos secundarias -->
-  <section class="additional-images">
-    <div id="secondary-images-container" class="secondary-images-container">
-      <!-- Aquí se mostrarán las fotos secundarias -->
-    </div>
-  </section>
-
-  <!-- Formulario para crear la noticia -->
-  <section class="form-section">
-    <form id="crear-noticia-form">
-      <div class="input-field">
-        <input type="text" id="titulo" class="input-text" placeholder="Agregar título" required>
+    <!-- Sección para mostrar fotos secundarias -->
+    <section class="additional-images">
+      <div id="secondary-images-container" class="secondary-images-container">
+        <!-- Aquí se mostrarán las fotos secundarias -->
       </div>
+    </section>
 
-      <!-- Categoría -->
-      <div class="input-field">
-        <label for="categoria" class="input-label">Categoría</label>
-        <select id="categoria" class="input-select" required>
-          <option value="" disabled selected>Selecciona la categoría</option>
-          <option value="mecatronica">Mecatrónica</option>
-          <option value="ti">Tecnologías de la Información e Innovación Digital</option>
-          <option value="logistica">Logística</option>
-          <option value="logistica internacional">Logística internacional</option>
-          <option value="energia">Energía y Desarrollo Sostenible</option>
-          <option value="aeronautica">Aeronáutica en Manufactura</option>
-          <option value="mantenimiento">Mantenimiento Industrial</option>
-          <option value="industrial">Ingeniería Industrial</option>
-          <option value="administracion">Administración</option>
-          <option value="cultura">Cultura y Deporte</option>
-          <option value="prensa">Prensa</option>
-          <option value="rectoria">Rectoría</option>
-        </select>
-      </div>
-
-      <!-- Etiqueta -->
-      <div class="input-field">
-        <label for="etiqueta" class="input-label">Etiqueta</label>
-        <select id="etiqueta" class="input-select" required>
-          <option value="" disabled selected>Selecciona una etiqueta</option>
-          <option value="deportes">Deportes</option>
-          <option value="academia">Academia</option>
-          <option value="becas">Becas</option>
-          <option value="concursos">Concursos</option>
-          <option value="noticias">Noticias Generales</option>
-        </select>
-      </div>
-
-      <div class="input-field">
-        <label for="img-upload" class="file-button">Agregar fotos</label>
-        <span class="file-status">Sin archivos seleccionados</span>
-      </div>
-
-      <div class="input-field">
-        <textarea class="input-textarea" id="texto" placeholder="Agregar texto" rows="5" required></textarea>
-      </div>
+    <!-- Formulario para crear la noticia -->
+    <section class="form-section">
+      <div class="success-message" id="success-message"></div>
+      <div class="error-message" id="error-message"></div>
       
-      <button type="submit" class="submit-btn">Publicar</button>
-    </form>
-  </section>
+      <form id="crear-noticia-form">
+        <div class="input-field">
+          <input type="text" id="titulo" class="input-text" placeholder="Agregar título" required>
+        </div>
 
-  <!-- Barra de iconos -->
+        <!-- Categoría -->
+        <div class="input-field">
+          <label for="categoria" class="input-label">Categoría</label>
+          <select id="categoria" class="input-select" required>
+            <option value="" disabled selected>Selecciona la categoría</option>
+            <option value="mecatronica">Mecatrónica</option>
+            <option value="TI">Tecnologías de la Información e Innovación Digital</option>
+            <option value="logistica">Logística</option>
+            <option value="logistica-internacional">Logística internacional</option>
+            <option value="energia">Energía y Desarrollo Sostenible</option>
+            <option value="aeronautica">Aeronáutica en Manufactura</option>
+            <option value="mantenimiento">Mantenimiento Industrial</option>
+            <option value="industrial">Ingeniería Industrial</option>
+            <option value="administracion">Administración</option>
+            <option value="cultura-y-deporte">Cultura y Deporte</option>
+            <option value="prensa">Prensa</option>
+            <option value="rectoria">Rectoría</option>
+          </select>
+        </div>
 
-  <script>
-    // Mostrar la imagen principal al seleccionar un archivo
-    document.getElementById('img-upload').addEventListener('change', function() {
-      const files = this.files;
-      if (files.length > 0) {
-        const mainImageFile = files[0]; // Primera imagen será la principal
-        const reader = new FileReader();
+        <!-- Etiqueta -->
+        <div class="input-field">
+          <label for="etiqueta" class="input-label">Etiqueta</label>
+          <select id="etiqueta" class="input-select" required>
+            <option value="" disabled selected>Selecciona una etiqueta</option>
+            <option value="deportes">Deportes</option>
+            <option value="academia">Academia</option>
+            <option value="becas">Becas</option>
+            <option value="concursos">Concursos</option>
+            <option value="noticias">Noticias Generales</option>
+          </select>
+        </div>
 
-        reader.onload = function(e) {
-          // Mostrar la primera imagen como imagen principal
-          document.getElementById('main-image').src = e.target.result;
-        };
-        reader.readAsDataURL(mainImageFile); // Solo mostrar la primera imagen como principal
+        <div class="input-field">
+          <div class="file-button-container">
+            <label for="img-upload" class="file-button">
+              <i class="fas fa-plus"></i>
+              Agregar fotos
+            </label>
+            <span class="file-status">Sin archivos seleccionados</span>
+          </div>
+        </div>
 
-        // Mostrar las fotos secundarias
-        const container = document.getElementById('secondary-images-container');
-        container.innerHTML = ''; // Limpiar las imágenes secundarias existentes
+        <div class="input-field">
+          <textarea class="input-textarea" id="texto" placeholder="Agregar texto" rows="5" required></textarea>
+        </div>
+        
+        <button type="submit" class="submit-btn">PUBLICAR</button>
+      </form>
+    </section>
 
-        // Iterar a partir de la segunda imagen para mostrarlas como secundarias
-        Array.from(files).slice(1).forEach(file => {
-          const reader = new FileReader();
-          reader.onload = function(e) {
-            const img = document.createElement('img');
-            img.src = e.target.result;
-            img.classList.add('secondary-image');
-            container.appendChild(img);
-          };
-          reader.readAsDataURL(file); // Mostrar las imágenes secundarias
-        });
-      }
+    <!-- Contenedor donde se mostrarán las noticias -->
+    <div id="noticias-container">
+      <div class="noticias-header">
+        <h2><i class="fas fa-newspaper"></i> Publicaciones Recientes</h2>
+      </div>
+      <div class="noticias-list" id="noticias-list">
+        <!-- Las noticias se mostrarán aquí -->
+      </div>
+    </div>
+  </div>
+
+<script>
+// ================== CONFIG ==================
+const API_BASE_URL = 'http://localhost:5082';
+const API_NOTICES = '/api/Notices'; 
+
+const apiUrl = (path) => `${API_BASE_URL}${path.startsWith('/') ? path : '/'+path}`;
+
+// ================== UI: imágenes ==================
+document.getElementById('img-upload').addEventListener('change', function() {
+  const files = this.files;
+  const fileStatus = document.querySelector('.file-status');
+  const placeholder = document.getElementById('placeholder-content');
+  
+  if (!files || files.length === 0) {
+    fileStatus.textContent = 'Sin archivos seleccionados';
+    return;
+  }
+
+  fileStatus.textContent = `${files.length} archivo${files.length > 1 ? 's' : ''} seleccionado${files.length > 1 ? 's' : ''}`;
+
+  const mainImageFile = files[0];
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    document.getElementById('main-image').src = e.target.result;
+    placeholder.style.display = 'none';
+  };
+  reader.readAsDataURL(mainImageFile);
+
+  const container = document.getElementById('secondary-images-container');
+  container.innerHTML = '';
+  Array.from(files).slice(1).forEach(file => {
+    const r = new FileReader();
+    r.onload = (e) => {
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.classList.add('secondary-image');
+      container.appendChild(img);
+    };
+    r.readAsDataURL(file);
+  });
+});
+
+// ================== MESSAGES ==================
+function showMessage(message, type = 'success') {
+  const successMsg = document.getElementById('success-message');
+  const errorMsg = document.getElementById('error-message');
+  
+  // Hide both messages first
+  successMsg.style.display = 'none';
+  errorMsg.style.display = 'none';
+  
+  if (type === 'success') {
+    successMsg.textContent = message;
+    successMsg.style.display = 'block';
+    setTimeout(() => successMsg.style.display = 'none', 5000);
+  } else {
+    errorMsg.textContent = message;
+    errorMsg.style.display = 'block';
+    setTimeout(() => errorMsg.style.display = 'none', 8000);
+  }
+}
+
+// ================== FORM ==================
+document.getElementById('crear-noticia-form').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const categoria = document.getElementById('categoria').value;
+  const etiqueta  = document.getElementById('etiqueta').value;
+  const titulo    = document.getElementById('titulo').value.trim();
+  const texto     = document.getElementById('texto').value.trim();
+  const mainImage = document.getElementById('main-image').src;
+
+  if (!titulo) {
+    showMessage('Por favor ingresa un título', 'error');
+    return;
+  }
+  if (!texto) {
+    showMessage('Por favor ingresa el contenido de la noticia', 'error');
+    return;
+  }
+
+  const usuarioIdGuardado = Number(sessionStorage.getItem('usuarioId') || localStorage.getItem('usuarioId'));
+  const UsuarioID = Number.isFinite(usuarioIdGuardado) && usuarioIdGuardado > 0 ? usuarioIdGuardado : 1;
+
+  const nuevaNoticia = {
+    Titulo: titulo,
+    Descripcion: texto,
+    Imagen: mainImage && !mainImage.includes('data:image/svg+xml') ? mainImage : null,
+    FechaPublicacion: new Date().toISOString(),
+    AutorID: UsuarioID,
+    Categoria: categoria || null,
+    Etiqueta: etiqueta || null
+  };
+
+  // Actualizar la interfaz con la nueva noticia inmediatamente
+  mostrarNoticia(nuevaNoticia);
+
+  const submitBtn = event.target.querySelector('.submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publicando...';
+  submitBtn.disabled = true;
+
+  try {
+    console.log('📤 Enviando a', apiUrl(API_NOTICES), nuevaNoticia);
+
+    const response = await fetch(apiUrl(API_NOTICES), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      mode: 'cors',
+      body: JSON.stringify(nuevaNoticia)
     });
 
-    // Función para manejar el envío del formulario
-    document.getElementById('crear-noticia-form').addEventListener('submit', function(event) {
-      event.preventDefault();  // Evitar que el formulario se envíe de forma convencional
+    if (!response.ok) {
+      let mensaje = `${response.status} ${response.statusText}`;
+      try {
+        const err = await response.json();
+        if (err?.message) mensaje += ` - ${err.message}`;
+      } catch {}
+      throw new Error(mensaje);
+    }
 
-      // Obtener los valores seleccionados
-      const categoria = document.getElementById('categoria').value;
-      const etiqueta = document.getElementById('etiqueta').value;
-      const titulo = document.getElementById('titulo').value;
-      const texto = document.getElementById('texto').value;
+    const resultado = await response.json();
+    console.log('✅ Noticia guardada:', resultado);
+    showMessage('¡Noticia publicada exitosamente!', 'success');
 
-      // Aquí puedes guardar la noticia, por ejemplo, en una base de datos (simulado en este caso)
-      console.log("Noticia publicada:", {
-        titulo,
-        categoria,
-        etiqueta,
-        texto
-      });
+    // Reset form
+    document.getElementById('crear-noticia-form').reset();
+    document.getElementById('main-image').src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23ccc' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21,15 16,10 5,21'/%3E%3C/svg%3E";
+    document.getElementById('placeholder-content').style.display = 'block';
+    document.getElementById('secondary-images-container').innerHTML = '';
+    document.querySelector('.file-status').textContent = 'Sin archivos seleccionados';
+    
+    // Redirect after delay
+    setTimeout(() => {
+      window.location.href = 'home.html';
+    }, 2000);
 
-      // Redirigir al usuario a la página de la categoría seleccionada
-      window.location.href = `${categoria}.html`;  // Redirigir a la página de la categoría seleccionada
-    });
-  </script>
+  } catch (error) {
+    console.error('❌ Error completo:', error);
+
+    if (error.message.includes('Failed to fetch') || error.message.includes('TypeError')) {
+      showMessage('No se pudo conectar con la API. Se guardará localmente como respaldo.', 'error');
+    } else {
+      showMessage(`Error al publicar la noticia: ${error.message}`, 'error');
+    }
+
+    guardarEnLocalComoRespaldo(nuevaNoticia);
+  } finally {
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  }
+});
+
+// ================== FUNCIONES MEJORADAS PARA NOTICIAS ==================
+
+// Función mejorada para mostrar noticias
+function mostrarNoticia(noticia) {
+  const noticiasList = document.getElementById('noticias-list');
+  
+  // Si no existe el contenedor de lista, crearlo
+  if (!noticiasList) {
+    const container = document.getElementById('noticias-container');
+    container.innerHTML = `
+      <div class="noticias-header">
+        <h2><i class="fas fa-newspaper"></i> Publicaciones Recientes</h2>
+      </div>
+      <div class="noticias-list" id="noticias-list">
+        <!-- Las noticias se mostrarán aquí -->
+      </div>
+    `;
+  }
+  
+  const lista = document.getElementById('noticias-list');
+  
+  // Crear elemento de noticia
+  const noticiaElement = document.createElement('div');
+  noticiaElement.classList.add('noticia');
+  
+  // Formatear fecha
+  const fecha = new Date(noticia.FechaPublicacion);
+  const fechaFormateada = fecha.toLocaleDateString('es-ES', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+
+  // Crear badges para categoría y etiqueta
+  let badges = '';
+  if (noticia.Categoria) {
+    badges += `<span class="noticia-badge badge-categoria">${getCategoriaDisplayName(noticia.Categoria)}</span>`;
+  }
+  if (noticia.Etiqueta) {
+    badges += `<span class="noticia-badge badge-etiqueta">${noticia.Etiqueta}</span>`;
+  }
+  if (noticia.esRespaldo) {
+    badges += `<span class="noticia-badge badge-respaldo"><i class="fas fa-exclamation-triangle"></i> Local</span>`;
+  }
+  
+  noticiaElement.innerHTML = `
+    <div class="noticia-header">
+      <h3>${noticia.Titulo}</h3>
+      <div class="noticia-badges">
+        ${badges}
+      </div>
+    </div>
+    
+    <div class="noticia-content">
+      <p class="noticia-descripcion">${noticia.Descripcion || noticia.Contenido || ''}</p>
+      ${noticia.Imagen ? `<img src="${noticia.Imagen}" alt="Imagen noticia" class="noticia-imagen">` : ''}
+    </div>
+    
+    <div class="noticia-footer">
+      <div class="noticia-fecha">
+        <i class="fas fa-calendar-alt"></i>
+        <span>${fechaFormateada}</span>
+      </div>
+      ${noticia.esRespaldo ? `
+        <div class="respaldo-warning">
+          <i class="fas fa-wifi-slash"></i>
+          <span>Se sincronizará cuando se restablezca la conexión</span>
+        </div>
+      ` : ''}
+    </div>
+  `;
+  
+  // Insertar al principio de la lista
+  lista.insertBefore(noticiaElement, lista.firstChild);
+  
+  // Actualizar estado vacío
+  updateEmptyState();
+}
+
+// Función para obtener el nombre de display de la categoría
+function getCategoriaDisplayName(categoria) {
+  const categorias = {
+    'mecatronica': 'Mecatrónica',
+    'TI': 'Tecnologías de la Información',
+    'logistica': 'Logística',
+    'logistica-internacional': 'Logística Internacional',
+    'energia': 'Energía y Desarrollo Sostenible',
+    'aeronautica': 'Aeronáutica',
+    'mantenimiento': 'Mantenimiento Industrial',
+    'industrial': 'Ingeniería Industrial',
+    'administracion': 'Administración',
+    'cultura-y-deporte': 'Cultura y Deporte',
+    'prensa': 'Prensa',
+    'rectoria': 'Rectoría'
+  };
+  return categorias[categoria] || categoria;
+}
+
+// Función para actualizar el estado vacío
+function updateEmptyState() {
+  const noticiasList = document.getElementById('noticias-list');
+  if (!noticiasList) return;
+  
+  const existingEmpty = noticiasList.querySelector('.empty-state');
+  
+  if (noticiasList.children.length === 0 || (noticiasList.children.length === 1 && existingEmpty)) {
+    if (!existingEmpty) {
+      noticiasList.innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-newspaper"></i>
+          <h3>No hay publicaciones aún</h3>
+          <p>Las publicaciones que crees aparecerán aquí. ¡Crea tu primera publicación!</p>
+        </div>
+      `;
+    }
+  } else if (existingEmpty) {
+    existingEmpty.remove();
+  }
+}
+
+// Función para guardar la noticia localmente como respaldo
+function guardarEnLocalComoRespaldo(noticia) {
+  try {
+    const noticiasLocales = JSON.parse(localStorage.getItem('noticiasRespaldo')) || [];
+    noticia.id = Date.now();
+    noticia.esRespaldo = true;
+    noticiasLocales.unshift(noticia);
+    localStorage.setItem('noticiasRespaldo', JSON.stringify(noticiasLocales));
+    console.log('💾 Respaldo local OK');
+  } catch (e) {
+    console.error('Error al guardar respaldo local:', e);
+  }
+}
+
+// Actualizar el DOMContentLoaded para usar la nueva estructura
+document.addEventListener('DOMContentLoaded', () => {
+  // Crear la estructura inicial si no existe
+  const container = document.getElementById('noticias-container');
+  if (container && !container.querySelector('.noticias-list')) {
+    container.innerHTML = `
+      <div class="noticias-header">
+        <h2><i class="fas fa-newspaper"></i> Publicaciones Recientes</h2>
+      </div>
+      <div class="noticias-list" id="noticias-list">
+        <!-- Las noticias se mostrarán aquí -->
+      </div>
+    `;
+  }
+  
+  // Cargar noticias locales guardadas
+  const noticiasLocales = JSON.parse(localStorage.getItem('noticiasRespaldo')) || [];
+  noticiasLocales.forEach(noticia => {
+    mostrarNoticia(noticia);
+  });
+  
+  // Si no hay noticias, mostrar estado vacío
+  if (noticiasLocales.length === 0) {
+    updateEmptyState();
+  }
+});
+</script>
 
 </body>
 </html>

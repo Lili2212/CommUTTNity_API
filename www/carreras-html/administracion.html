@@ -31,18 +31,28 @@
   </footer>
 
   <script>
-    // Función para verificar el acceso del usuario
-    document.addEventListener('DOMContentLoaded', function() {
-      let modoUsuario = sessionStorage.getItem('modoUsuario');
-      console.log(modoUsuario); // Verifica el valor del rol del usuario
+    window.onload = function () {
+      const modo = sessionStorage.getItem('modoUsuario');
+      const footerIcons = document.getElementById('footer-icons');
 
-      if (modoUsuario === 'visitante') {
-        // Ocultar botones que no deben ser visibles para los visitantes
-        document.getElementById("crear-publicacion").style.display = "none";
-        document.getElementById("ver-perfil").style.display = "none";
-        document.getElementById("perfil-trabajo").style.display = "none";
+      // Verificar el modo de usuario y mostrar solo los botones apropiados
+      if (modo === 'visitante') {
+        // Si es visitante, mostramos solo los botones básicos
+        footerIcons.innerHTML = `
+          <a href="index.html" class="icon"><i class="fas fa-home"></i></a>
+          <a href="tag.html" class="icon"><i class="fas fa-graduation-cap"></i></a>
+        `;
+      } else if (modo === 'reportero') {
+        // Si es reportero, mostramos más botones
+        footerIcons.innerHTML = `
+          <a href="index.html" class="icon"><i class="fas fa-home"></i></a>
+          <a href="tag.html" class="icon"><i class="fas fa-graduation-cap"></i></a>
+          <a href="crear-noticia.html" class="icon"><i class="fas fa-plus-circle"></i></a>
+          <a href="perfil-usuario.html" class="icon"><i class="fas fa-cogs"></i></a>
+          <a href="perfil-trabajo.html" class="icon"><i class="fas fa-user"></i></a>
+        `;
       }
-    });
+    }
   </script>
 
   

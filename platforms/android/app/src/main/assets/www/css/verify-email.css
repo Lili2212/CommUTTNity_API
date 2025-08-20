@@ -1,0 +1,79 @@
+/* Estructura base */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  height: 100%;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.logo {
+  width: 250px;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+p {
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+.form-input {
+  width: 80%;
+  max-width: 400px; /* Límite de tamaño máximo para los inputs */
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f5f5f5;
+  font-size: 1em;
+  margin-bottom: 15px;
+  margin-left: auto; /* Márgenes automáticos a los lados */
+  margin-right: auto;
+}
+
+.btn-verify {
+  width: 80%;
+  max-width: 400px; /* Límite de tamaño máximo para el botón */
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  background-color: #4CAF50;
+  color: white;
+  font-size: 1.1em;
+  border: none;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-verify:hover {
+  background-color: #45a049;
+}
+
+p {
+  font-size: 1em;
+}
+
+a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+a:hover {
+  text-decoration: underline;
+}

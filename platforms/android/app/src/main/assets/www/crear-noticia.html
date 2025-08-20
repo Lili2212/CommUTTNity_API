@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Publicación - UTTN</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/crear-noticia.css">
+</head>
+<body>
+
+  <!-- Cabecera con el título -->
+  <header class="header">
+    <h1>Crear publicación</h1>
+  </header>
+
+  <!-- Sección de imagen principal de la publicación -->
+  <section class="image-upload">
+    <label for="img-upload" class="image-preview">
+      <img src="images/placeholder.jpg" id="main-image" alt="Imagen principal" class="banner-img">
+    </label>
+    <input type="file" id="img-upload" class="file-input" accept="image/*" multiple />
+  </section>
+
+  <!-- Sección para mostrar fotos secundarias -->
+  <section class="additional-images">
+    <div id="secondary-images-container" class="secondary-images-container">
+      <!-- Aquí se mostrarán las fotos secundarias -->
+    </div>
+  </section>
+
+  <!-- Formulario para crear la noticia -->
+  <section class="form-section">
+    <form id="crear-noticia-form">
+      <div class="input-field">
+        <input type="text" id="titulo" class="input-text" placeholder="Agregar título" required>
+      </div>
+
+      <!-- Categoría -->
+      <div class="input-field">
+        <label for="categoria" class="input-label">Categoría</label>
+        <select id="categoria" class="input-select" required>
+          <option value="" disabled selected>Selecciona la categoría</option>
+          <option value="mecatronica">Mecatrónica</option>
+          <option value="TI">Tecnologías de la Información e Innovación Digital</option>
+          <option value="logistica">Logística</option>
+          <option value="logistica-internacional">Logística internacional</option>
+          <option value="energia">Energía y Desarrollo Sostenible</option>
+          <option value="aeronautica">Aeronáutica en Manufactura</option>
+          <option value="mantenimiento">Mantenimiento Industrial</option>
+          <option value="industrial">Ingeniería Industrial</option>
+          <option value="administracion">Administración</option>
+          <option value="cultura-y-deporte">Cultura y Deporte</option>
+          <option value="prensa">Prensa</option>
+          <option value="rectoria">Rectoría</option>
+        </select>
+      </div>
+
+      <!-- Etiqueta -->
+      <div class="input-field">
+        <label for="etiqueta" class="input-label">Etiqueta</label>
+        <select id="etiqueta" class="input-select" required>
+          <option value="" disabled selected>Selecciona una etiqueta</option>
+          <option value="deportes">Deportes</option>
+          <option value="academia">Academia</option>
+          <option value="becas">Becas</option>
+          <option value="concursos">Concursos</option>
+          <option value="noticias">Noticias Generales</option>
+        </select>
+      </div>
+
+      <div class="input-field">
+        <label for="img-upload" class="file-button">Agregar fotos</label>
+        <span class="file-status">Sin archivos seleccionados</span>
+      </div>
+
+      <div class="input-field">
+        <textarea class="input-textarea" id="texto" placeholder="Agregar texto" rows="5" required></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn">Publicar</button>
+    </form>
+  </section>
+
+  <!-- Barra de iconos -->
+
+  <!-- Contenedor donde se mostrarán las noticias -->
+  <div id="noticias-container"></div>
+
+<script>
+// ================== CONFIG ==================
+// Ajusta IP para móvil si es necesario (puede reemplazarse dinámicamente)
+const API_BASE_URL = 'http://localhost:5082';
+// Usaremos el controlador Notices existente
+const API_NOTICES = '/api/Notices'; 
+
+const CANDIDATES = [
+  API_BASE_URL,
+  'http://192.168.1.23:5082',
+  'http://localhost:5082',
+  'https://192.168.1.23:7082',
+  'https://localhost:7082'
+];
+
+// Utilidad para construir URL segura
+const apiUrl = (path) => `${API_BASE_URL}${path.startsWith('/') ? path : '/'+path}`;
+
+// ================== UI: imágenes ==================
+document.getElementById('img-upload').addEventListener('change', function() {
+  const files = this.files;
+  if (!files || files.length === 0) return;
+
+  const mainImageFile = files[0];
+  const reader = new FileReader();
+  reader.onload = (e) => (document.getElementById('main-image').src = e.target.result);
+  reader.readAsDataURL(mainImageFile);
+
+  const container = document.getElementById('secondary-images-container');
+  container.innerHTML = '';
+  Array.from(files).slice(1).forEach(file => {
+    const r = new FileReader();
+    r.onload = (e) => {
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.classList.add('secondary-image');
+      container.appendChild(img);
+    };
+    r.readAsDataURL(file);
+  });
+});
+
+// ================== FORM ==================
+document.getElementById('crear-noticia-form').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const categoria = document.getElementById('categoria').value;
+  const etiqueta  = document.getElementById('etiqueta').value;
+  const titulo    = document.getElementById('titulo').value.trim();
+  const texto     = document.getElementById('texto').value.trim();
+  const mainImage = document.getElementById('main-image').src;
+
+  if (!titulo) return alert('Por favor ingresa un título');
+  if (!texto)  return alert('Por favor ingresa el contenido de la noticia');
+
+  const usuarioIdGuardado = Number(sessionStorage.getItem('usuarioId') || localStorage.getItem('usuarioId'));
+  const UsuarioID = Number.isFinite(usuarioIdGuardado) && usuarioIdGuardado > 0 ? usuarioIdGuardado : 1;
+
+  const nuevaNoticia = {
+    Titulo: titulo,
+    Descripcion: texto, // El modelo notice usa 'Descripcion'
+    Imagen: mainImage && !mainImage.endsWith('/images/placeholder.jpg') ? mainImage : null,
+    FechaPublicacion: new Date().toISOString(),
+    AutorID: UsuarioID,
+    Categoria: categoria || null,
+    Etiqueta: etiqueta || null
+  };
+
+  // Actualizar la interfaz con la nueva noticia inmediatamente
+  mostrarNoticia(nuevaNoticia);
+
+  const submitBtn = event.target.querySelector('.submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Publicando...';
+  submitBtn.disabled = true;
+
+  try {
+    console.log('📤 Enviando a', apiUrl(API_NOTICES), nuevaNoticia);
+
+    const response = await fetch(apiUrl(API_NOTICES), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      mode: 'cors',
+      body: JSON.stringify(nuevaNoticia)
+    });
+
+    if (!response.ok) {
+      let mensaje = `${response.status} ${response.statusText}`;
+      try {
+        const err = await response.json();
+        if (err?.message) mensaje += ` - ${err.message}`;
+      } catch {}
+      throw new Error(mensaje);
+    }
+
+    const resultado = await response.json();
+    console.log('✅ Noticia guardada:', resultado);
+    alert('¡Noticia publicada exitosamente!');
+
+    document.getElementById('crear-noticia-form').reset();
+    document.getElementById('main-image').src = 'images/placeholder.jpg';
+    document.getElementById('secondary-images-container').innerHTML = '';
+    // Redirigir al inicio después de publicar
+    window.location.href = 'home.html';
+
+  } catch (error) {
+    console.error('❌ Error completo:', error);
+
+    if (error.message.includes('Failed to fetch') || error.message.includes('TypeError')) {
+      alert('No se pudo conectar con la API (posible CORS o servidor apagado). Se guardará localmente.');
+    } else {
+      alert(`Error al publicar la noticia: ${error.message}`);
+    }
+
+    guardarEnLocalComoRespaldo(nuevaNoticia);
+  } finally {
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  }
+});
+
+// Función para reflejar la noticia en la interfaz de usuario
+function mostrarNoticia(noticia) {
+  const contenedorNoticias = document.getElementById('noticias-container');
+  
+  const noticiaElement = document.createElement('div');
+  noticiaElement.classList.add('noticia');
+  
+  noticiaElement.innerHTML = `
+    <h3>${noticia.Titulo}</h3>
+    <p>${noticia.Descripcion || noticia.Contenido || ''}</p>
+    <p><strong>Fecha:</strong> ${new Date(noticia.FechaPublicacion).toLocaleDateString()}</p>
+    ${noticia.Imagen ? `<img src="${noticia.Imagen}" alt="Imagen noticia" class="noticia-imagen">` : ''}
+  `;
+  
+  contenedorNoticias.insertBefore(noticiaElement, contenedorNoticias.firstChild);
+}
+
+// Función para guardar la noticia localmente como respaldo
+function guardarEnLocalComoRespaldo(noticia) {
+  try {
+    const noticiasLocales = JSON.parse(sessionStorage.getItem('noticiasRespaldo')) || [];
+    noticia.id = Date.now();
+    noticia.esRespaldo = true;
+    noticiasLocales.unshift(noticia);
+    sessionStorage.setItem('noticiasRespaldo', JSON.stringify(noticiasLocales));
+    console.log('💾 Respaldo local OK');
+    mostrarNoticia(noticia); // También se muestra en la interfaz
+  } catch (e) {
+    console.error('Error al guardar respaldo local:', e);
+  }
+}
+
+// Recargar noticias locales guardadas al cargar la página
+document.addEventListener('DOMContentLoaded', () => {
+  const noticiasLocales = JSON.parse(sessionStorage.getItem('noticiasRespaldo')) || [];
+  noticiasLocales.forEach(noticia => {
+    mostrarNoticia(noticia);
+  });
+});
+</script>
+
+</body>
+</html>

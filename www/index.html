@@ -3,128 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio - UTTN</title>
+  <title>Bienvenida - UTTN</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/index.css">
-  <!-- Bootstrap CSS para el carrusel -->
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/bienvenida.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Bootstrap -->
 </head>
 <body>
-  <!-- Banner de inscripción con carrusel -->
-  <header>
-    <h1>INICIO</h1>
-    <div class="container-fluid px-3">
-      <div id="carouselExample" class="carousel slide" data-ride="carousel">
-        <div class="carousel-inner" id="carousel-images">
-          <!-- Imágenes del carrusel serán agregadas dinámicamente aquí -->
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="text-center">
+      <!-- Logo -->
+      <img src="images/logouttn.png" alt="Logo UTTN" class="logo img-fluid mb-4">
+
+      <!-- Título y descripción -->
+      <h2 class="mb-4">Bienvenido(a)</h2>
+      <p>Selecciona el modo de registro</p>
+
+      <!-- Botones de selección -->
+      <div class="d-flex justify-content-center mb-4">
+        <div class="mx-3">
+          <button class="btn btn-light" aria-label="Modo visitante" onclick="setModo('visitante')">
+            <div class="icon-container">
+              <img src="images/visitante-icon.png" alt="Visitante" class="icon">
+            </div>
+            <span>Visitante</span>
+          </button>
         </div>
-        <a class="carousel-control-prev" href="#carouselExample" role="button" data-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="sr-only">Previous</span>
-        </a>
-        <a class="carousel-control-next" href="#carouselExample" role="button" data-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="sr-only">Next</span>
-        </a>
+        <div class="mx-3">
+          <button class="btn btn-light" aria-label="Modo reportero" onclick="setModo('reportero')">
+            <div class="icon-container">
+              <img src="images/reportero-icon.png" alt="Reportero" class="icon">
+            </div>
+            <span>Reportero</span>
+          </button>
+        </div>
       </div>
     </div>
-  </header>
-
-  <!-- Contenedor principal -->
-  <div class="main-content">
-    <!-- Notas recientes -->
-    <section class="noticias">
-      <h2>NOTAS RECIENTES</h2>
-      <div id="noticias-recientes">
-        <!-- Noticias recientes se agregarán dinámicamente aquí -->
-      </div>
-    </section>
   </div>
 
-  <!-- Barra de iconos -->
-  <footer>
-    <div class="footer-icons">
-      <a href="index.html" class="icon"><i class="fas fa-home"></i></a>
-      <a href="tag.html" class="icon"><i class="fas fa-graduation-cap"></i></a>
-      <a href="crear-noticia.html" class="icon" id="crear-publicacion"><i class="fas fa-plus-circle"></i></a>
-      <a href="perfil-usuario.html" class="icon" id="ver-perfil"><i class="fas fa-cogs"></i></a>
-      <a href="perfil-trabajo.html" class="icon" id="perfil-trabajo"><i class="fas fa-user"></i></a>
-    </div>
-  </footer>
-
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  
   <script>
-    // Función para verificar el acceso del usuario
-    let modoUsuario = sessionStorage.getItem('modoUsuario');
-
-    function verificarAcceso() {
-      if (modoUsuario === 'visitante') {
-        document.getElementById("crear-publicacion").style.display = "none";
-        document.getElementById("ver-perfil").style.display = "none";
-        document.getElementById("perfil-trabajo").style.display = "none";
-      } else if (modoUsuario === 'reportero') {
-        console.log("Usuario reportero");
-      }
-    }
-
-    // Función para cargar el carrusel con imágenes del administrador
-    function cargarCarrusel() {
-      const imagenes = JSON.parse(sessionStorage.getItem("imagenesCarrusel")) || [];
-      const carouselInner = document.getElementById("carousel-images");
+    // Función para guardar el modo seleccionado y redirigir a la página correspondiente
+    function setModo(modo) {
+      // Guardar el modo en sessionStorage (mejor que localStorage para este caso)
+      sessionStorage.setItem('modoUsuario', modo);
       
-      if (imagenes.length === 0) {
-        // Si no hay imágenes, agregamos una por defecto
-        carouselInner.innerHTML = `
-          <div class="carousel-item active">
-            <img class="d-block w-100" src="images/placeholder.jpg" alt="Imagen por defecto">
-          </div>
-        `;
-      } else {
-        carouselInner.innerHTML = '';
-        imagenes.forEach((imagen, index) => {
-          const isActive = index === 0 ? 'active' : '';
-          carouselInner.innerHTML += `
-            <div class="carousel-item ${isActive}">
-              <img class="d-block w-100" src="${imagen}" alt="Imagen ${index + 1}">
-            </div>
-          `;
-        });
+      // Redirigir según el modo
+      if (modo === 'visitante') {
+        window.location.href = 'home.html';  // Redirige a la página principal (anteriormente index.html)
+      } else if (modo === 'reportero') {
+        window.location.href = 'login.html';  // Redirige al registro del reportero
       }
-    }
-
-    // Función para cargar las noticias recientes
-    function cargarNoticias() {
-      const noticias = JSON.parse(sessionStorage.getItem("noticiasReportero")) || [];
-      const contenedorNoticias = document.getElementById("noticias-recientes");
-
-      if (noticias.length === 0) {
-        contenedorNoticias.innerHTML = "<p>No hay noticias publicadas aún.</p>";
-      } else {
-        contenedorNoticias.innerHTML = "";
-        noticias.forEach((noticia, index) => {
-          const noticiaHTML = `
-            <div class="noticia">
-              <img src="${noticia.imagen}" alt="Noticia ${index + 1}" class="noticia-img">
-              <div class="noticia-info">
-                <p><strong>${noticia.fecha}</strong> <span>${noticia.tipo}</span></p>
-                <p>${noticia.titulo}</p>
-                <a href="noticia-detalle.html?id=${index}" class="ver-mas-btn">Ver más</a>
-              </div>
-            </div>
-          `;
-          contenedorNoticias.innerHTML += noticiaHTML;
-        });
-      }
-    }
-
-    // Llamadas para cargar el carrusel y las noticias
-    window.onload = function() {
-      verificarAcceso();
-      cargarCarrusel();
-      cargarNoticias();
+      
     }
   </script>
 </body>

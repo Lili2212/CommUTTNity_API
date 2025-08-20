@@ -1,0 +1,108 @@
+/* Estilos generales */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Cabecera con el título */
+header {
+  background: linear-gradient(135deg, #2d8a5a 0%, #1a6b40 100%);
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%), 
+              linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%);
+  background-size: 20px 20px;
+  opacity: 0.3;
+}
+
+.terminos-header a {
+  font-size: 1.5em;
+  color: white;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.terminos-header .back-btn {
+  font-size: 1.5em;
+  color: white;
+}
+
+/* Última actualización */
+.actualizacion {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+/* Contenido de los términos */
+.contenido-terminos {
+  padding: 0 20px;
+  margin-top: 20px;
+}
+
+.contenido-terminos p {
+  font-size: 1.1em;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.contenido-terminos strong {
+  font-weight: bold;
+}
+
+/* Barra de iconos */
+footer {
+  background: linear-gradient(135deg, #343a40 0%, #23272b 100%);
+  padding: 0;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 15px 0;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.footer-icons .icon {
+  color: white;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.footer-icons .icon:hover {
+  color: #ff9f00;
+  transform: scale(1.2);
+}
+
+
+.icon {
+  font-size: 2.5em;
+  color: white;
+  text-decoration: none;
+}
+
+.icon:hover {
+  color: #007bff;
+}

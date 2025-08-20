@@ -1,0 +1,129 @@
+/* Estructura base */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  height: 100%;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.logo {
+  width: 300px; /* Logo mucho más grande */
+  margin-bottom: 50px; /* Mayor espacio debajo del logo */
+}
+
+h2 {
+  font-size: 2.2em; /* Título más grande */
+  margin-bottom: 30px;
+}
+
+p {
+  font-size: 1.3em; /* Texto de la descripción más grande */
+  margin-bottom: 40px;
+}
+
+.d-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mx-3 {
+  margin: 0 20px; /* Espacio mayor entre los botones */
+}
+
+.btn {
+  background-color: #f8f9fa;
+  border: 2px solid #ccc;
+  border-radius: 10px; /* Bordes más redondeados */
+  padding: 20px; /* Más espacio en los botones */
+  width: 160px; /* Botones más grandes */
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn:hover {
+  background-color: #e9ecef;
+  border-color: #b0bec5;
+}
+
+.icon-container {
+  margin-bottom: 15px; /* Más espacio entre el icono y el texto */
+}
+
+.icon {
+  width: 50px; /* Iconos más grandes */
+  height: 50px;
+}
+
+span {
+  font-size: 1.2em; /* Texto del botón más grande */
+  font-weight: bold;
+}
+
+/* Responsividad */
+@media (max-width: 767px) {
+  .logo {
+    width: 250px; /* Logo grande pero ajustado para pantallas medianas */
+  }
+
+  h2 {
+    font-size: 2em;
+  }
+
+  p {
+    font-size: 1.2em;
+  }
+
+  .btn {
+    width: 140px;
+    padding: 18px;
+  }
+
+  .icon {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    width: 220px; /* Logo aún grande pero ajustado para pantallas pequeñas */
+  }
+
+  h2 {
+    font-size: 1.6em;
+  }
+
+  .btn {
+    width: 120px;
+    padding: 15px;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .text-center {
+    padding: 15px;
+  }
+
+  p {
+    font-size: 1em;
+  }
+}

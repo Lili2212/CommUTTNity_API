@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selecciona el Tag - UTTN</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/tag.css">
+</head>
+
+<body>
+  <!-- Título de la sección -->
+  <header>
+    <h1>Conoce más sobre:</h1>
+  </header>
+
+  <!-- Contenedor principal -->
+  <div class="main-content">
+    <!-- Carreras -->
+    <section class="tags-container">
+      <div class="tag">
+        <a href="carreras-html/mecatronica.html">
+          <img src="images/mecatronica.jpeg" alt="Imagen de Mecatrónica" class="tag-img">
+          <p>Mecatrónica</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/logistica-internacional.html">
+          <img src="images/logistica.jpg" alt="Imagen de Logística Internacional" class="tag-img">
+          <p>Logística Internacional</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/energia.html">
+          <img src="images/energia.png" alt="Imagen de Energía y Desarrollo Sostenible" class="tag-img">
+          <p>Energía y Desarrollo Sostenible</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/aeronautica.html">
+          <img src="images/Aeronautica.jpeg" alt="Imagen de Aeronáutica en Manufactura" class="tag-img">
+          <p>Aeronáutica en Manufactura</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/logistica.html">
+          <img src="images/logis.jpg" alt="Imagen de Logística" class="tag-img">
+          <p>Logística</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/mantenimiento.html">
+          <img src="images/mantenimiento.jpg" alt="Imagen de Mantenimiento Industrial" class="tag-img">
+          <p>Mantenimiento Industrial</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/TI.html">
+          <img src="images/ti.jpeg" alt="Imagen de Tecnologías de la Información e Innovación Digital" class="tag-img">
+          <p>Tecnologías de la Información e Innovación Digital</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/industrial.html">
+          <img src="images/industrial.jpg" alt="Imagen de Ingeniería Industrial" class="tag-img">
+          <p>Ingeniería Industrial</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/administracion.html">
+          <img src="images/administracion.jpg" alt="Imagen de Administración" class="tag-img">
+          <p>Administración</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/cultura-y-deporte.html">
+          <img src="images/cultura.png" alt="Imagen de Cultura y Deporte" class="tag-img">
+          <p>Cultura y Deporte</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/prensa.html">
+          <img src="images/prensa.jpg" alt="Imagen de Prensa" class="tag-img">
+          <p>Prensa</p>
+        </a>
+      </div>
+      <div class="tag">
+        <a href="carreras-html/servicios.html">
+          <img src="images/servicio.jpeg" alt="Imagen de Rectoría" class="tag-img">
+          <p>Servicios Estudiantiles</p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Barra de iconos -->
+  <footer>
+    <div class="footer-icons" id="footer-icons"></div>
+  </footer>
+
+  <script>
+    window.onload = function () {
+      const modo = sessionStorage.getItem('modoUsuario');
+      const footerIcons = document.getElementById('footer-icons');
+
+      // Verificar el modo de usuario y mostrar solo los botones apropiados
+      if (modo === 'visitante') {
+        // Si es visitante, mostramos solo los botones básicos
+        footerIcons.innerHTML = `
+          <a href="index.html" class="icon"><i class="fas fa-home"></i></a>
+          <a href="tag.html" class="icon"><i class="fas fa-graduation-cap"></i></a>
+        `;
+      } else if (modo === 'reportero') {
+        // Si es reportero, mostramos más botones
+        footerIcons.innerHTML = `
+          <a href="index.html" class="icon"><i class="fas fa-home"></i></a>
+          <a href="tag.html" class="icon"><i class="fas fa-graduation-cap"></i></a>
+          <a href="crear-noticia.html" class="icon"><i class="fas fa-plus-circle"></i></a>
+          <a href="perfil-usuario.html" class="icon"><i class="fas fa-cogs"></i></a>
+          <a href="perfil-trabajo.html" class="icon"><i class="fas fa-user"></i></a>
+        `;
+      }
+    }
+  </script>
+</body>
+
+</html>
