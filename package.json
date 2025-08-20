@@ -6,5 +6,8 @@
     "platforms": [
       "android"
     ]
+  },
+  "scripts": {
+    "start": "cordova run android"
   }
 }
